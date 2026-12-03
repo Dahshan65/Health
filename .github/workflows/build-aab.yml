@@ -87,8 +87,8 @@ jobs:
                   applicationId "com.dahshan.health"
                   minSdk 24
                   targetSdk 36
-                  versionCode 3
-                  versionName "3.0"
+                  versionCode 4
+                  versionName "3.1"
               }
               signingConfigs {
                   release {
@@ -214,17 +214,17 @@ jobs:
             echo "Build attempt $i failed, retrying..."; sleep 20
           done
           test -f app/build/outputs/bundle/release/app-release.aab
-          cp app/build/outputs/bundle/release/app-release.aab ../Sehati-3.0.aab
+          cp app/build/outputs/bundle/release/app-release.aab ../Sehati-3.1.aab
           rm -f app/upload.keystore
 
       - uses: actions/upload-artifact@v4
         with:
           name: Sehati-AAB
-          path: Sehati-3.0.aab
+          path: Sehati-3.1.aab
 
       - name: Publish download link
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: aab-v3-${{ github.run_number }}
-          name: صحتي AAB 3.0 لـ Google Play (${{ github.run_number }})
-          files: Sehati-3.0.aab
+          tag_name: aab-v31-${{ github.run_number }}
+          name: صحتي AAB 3.1 لـ Google Play (${{ github.run_number }})
+          files: Sehati-3.1.aab
